@@ -1,0 +1,59 @@
+body {
+  margin: 0;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+}
+
+h1, h2 {
+  color: gold;
+}
+
+.admin-box {
+  background: #1c1c1c;
+  border: 1px solid red;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border-radius: 8px;
+  border: none;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 140px;
+}
+
+button {
+  padding: 12px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: red;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+.service-item {
+  background: #222;
+  border-left: 4px solid red;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.service-item h3 {
+  margin: 0 0 10px;
+  color: gold;
+}

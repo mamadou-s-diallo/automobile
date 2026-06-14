@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <style>
+    /* ===== GLOBAL ===== */
+    body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+              url('logo.png');
+  background-size: cover;
+  background-position: center;
+  color:#fff;
+}
+
+    /* ===== HEADER ===== */
+    /* HEADER PRO */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+
+  /* 🔥 FOND LUXE */
+  background: linear-gradient(90deg, #000, #111, #000);
+  border-bottom: 2px solid red;
+
+  /* Effet premium */
+  box-shadow: 0 0 20px rgba(255,0,0,0.4);
+}
+.header {
+  backdrop-filter: blur(8px);
+}
+
+/* LOGO */
+.logo {
+  width: 180px;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.08);
+}
+
+    /* ===== NAV ===== */
+    nav { display:flex; justify-content:center; gap:20px; background:#222; padding:10px; }
+    nav a { color:#fff; text-decoration:none; }
+     
+     /* ===== HERO ===== */
+    /* ===== HERO ===== */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 40px;
+  background: #111;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* TEXTE */
+.hero-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-text h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+/* IMAGES */
+.hero-images {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-images img {
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255,0,0,0.5);
+  transition: 0.3s;
+}
+
+.hero-images img:hover {
+  transform: scale(1.05);
+}
+    
+    /* ===== BUTTONS ===== */
+    .btn { padding:15px 25px; margin:10px; border:none; border-radius:8px; font-size:16px; cursor:pointer; }
+    .btn-red { background:red; color:#fff; }
+    .btn-yellow { background:gold; color:#000; }
+    
+    /* ===== SERVICES ===== */
+    .section { padding:40px 20px; text-align:center; }
+
+    /* Image dans Services */
+    .service-img {
+      width:320px;
+      border-radius:10px;
+      margin:20px auto;
+      display:block;
+      box-shadow:0 0 15px rgba(255,0,0,0.5);
+    }
+
+    .features { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+    .card { background:#222; padding:20px; border-radius:10px; width:200px; }
+
+    footer { background:#000; text-align:center; padding:20px; margin-top:40px; }
+ footer .socials {
+  justify-content: center;
+}
+
+footer .socials a {
+  font-size: 20px;
+}
+
+.footer-pro {
+  background: linear-gradient(180deg, #000, #111);
+  color: white;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+  border-top: 2px solid red;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  color: red;
+  margin-bottom: 10px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin: 8px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-col ul li:hover {
+  color: red;
+  transform: translateX(5px);
+}
+
+/* WhatsApp bouton */
+.whatsapp-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #25D366;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Réseaux */
+.footer-pro .socials {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.footer-pro .socials a {
+  font-size: 18px;
+  color: white;
+  transition: 0.3s;
+}
+
+.footer-pro .socials a:hover {
+  color: red;
+  transform: scale(1.2);
+}
+
+/* Bas */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #aaa;
+}
+.service-btn {
+  background: #222;
+  color: #fff;
+  border: 2px solid red;
+  border-radius: 10px;
+  padding: 15px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 200px;
+}
+
+.service-btn:hover {
+  background: red;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255,0,0,0.6);
+}
+.service-img {
+  width:320px;
+  border-radius:10px;
+  margin:20px auto;
+  display:block;
+  box-shadow:0 0 20px red;
+  transition:0.3s;
+}
+
+/* HEADER FLEX */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.8);
+  border-bottom: 2px solid red;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: red;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #111;
+  top: 100%;
+  left: 0;
+  min-width: 150px;
+  border-radius: 5px;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+.right-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.entretien h3 {
+  margin-top: 30px;
+  color: gold;
+}
+
+.entretien .card {
+  width: 220px;
+  background: #111;
+  border: 1px solid red;
+  transition: 0.3s;
+}
+
+.entretien .card:hover {
+  background: red;
+  transform: scale(1.05);
+}
+.service-img:hover {
+  transform: scale(1.05);
+}
+
+/* Réseaux sociaux */
+.socials {
+  display: flex;
+  gap: 15px;
+}
+
+.socials a {
+  color: white;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  color: red;
+  transform: scale(1.2);
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+    /* MODALS */
+    .modal {
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.8);
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+    }
+    .modal-box {
+      background:#222;
+      padding:30px;
+      border-radius:10px;
+      width:300px;
+    }
+    input, select, textarea {
+      width:100%;
+      padding:10px;
+      margin:5px 0;
+      border-radius:5px;
+      border:none;
+    }
+
+    .selectable {
+  cursor: pointer;
+}
+
+.selectable.selected {
+  background: red;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px red;
+}
+
+
+.logo {
+  width: 180px;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* ===== VOITURES OCCASION ===== */
+.car-slider {
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  padding:15px;
+  scroll-behavior:smooth;
+}
+
+.car-slider::-webkit-scrollbar {
+  display:none;
+}
+
+.car-card {
+  min-width:220px;
+  background:#111;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 0 10px rgba(255,0,0,0.35);
+  transition:0.3s;
+}
+
+.car-card:hover {
+  transform:scale(1.03);
+  box-shadow:0 0 15px red;
+}
+
+.car-card img {
+  width:100%;
+  height:140px;
+  object-fit:cover;
+}
+
+.car-card h3 {
+  font-size:16px;
+  margin:10px 0 5px;
+  color:gold;
+}
+
+.car-card p {
+  font-size:13px;
+  padding-bottom:10px;
+}
+
+/* CONTAINER */
+.slider-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin-top: 20px;
+}
+
+/* TRACK */
+.slider-track {
+  display: flex;
+  width: max-content;
+  animation: scrollLeft 20s linear infinite;
+}
+
+/* IMAGES */
+.slider-track img {
+  width: 300px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-right: 15px;
+  box-shadow: 0 0 15px rgba(255,0,0,0.4);
+}
+
+/* ANIMATION */
+@keyframes scrollLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== HERO ===== */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 40px;
+  background: #111;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* TEXTE */
+.hero-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-text h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+/* SLIDER */
+.hero-slider {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-slider img {
+  width: 650px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,0,0,0.5);
+  transition: opacity 0.5s ease;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-slider img {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+  <!-- LOGO -->
+  <div class="logo-container">
+    <a href="#">
+      <img src="logo.png" alt="Speed Garage PRO" class="logo">
+    </a>
+  </div>
+
+  <div class="socials">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+  </div>
+</header>
+
+<nav>
+  <a href="#services">Services</a>
+  <a href="#fidelite">Fidélité</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+
+  <!-- TEXTE -->
+  <div class="hero-text">
+    <h1>L'expertise rapide & premium en Guinée</h1>
+
+    <button class="btn btn-red" onclick="openReservation()">
+      Prendre Rendez-vous
+    </button>
+
+    <button class="btn btn-yellow" onclick="openDevis()">
+      Demander un Devis
+    </button>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="hero-slider">
+    <img id="sliderImage" src="voiture1.jpg" alt="Garage">
+  </div>
+
+</section>
+
+<section id="services" class="section">
+  <h2>Nos Services</h2>
+
+  <div class="features">
+    <button class="btn btn-red" onclick="showService('Pneumatiques')">🚗 Pneumatiques</button>
+    <button class="btn btn-red" onclick="showService('Révision éco')">🛢️ Révision éco</button>
+    <button class="btn btn-red" onclick="showService('Contrôle technique')">🔍 Contrôle technique</button>
+    <button class="btn btn-red" onclick="showService('Courroie')">⚙️ Courroie de distribution</button>
+
+<button class="btn btn-red"
+onclick="showService('Liquide de frein')">
+🛑 Liquide de frein
+</button>
+<button class="btn btn-red" onclick="showService('Climatisation')">❄️ Recharge Climatisation</button>
+
+
+  </div>
+
+  <!-- Image dynamique -->
+  <img id="serviceDisplay" class="service-img fade-in" src="" style="display:none;">
+
+</section>
+
+
+<section id="fidelite" class="section">
+  <!-- VOITURES D'OCCASION -->
+<section class="section">
+  <h2>🚘 Voitures d’Occasion</h2>
+
+  <div class="car-slider">
+
+    <div class="car-card">
+      <img src="Toyota-RAV4.jpg" alt="Voiture 1">
+      <h3>Toyota RAV4</h3>
+      <p>2020 • Automatique • Diesel</p>
+    </div>
+
+    <div class="car-card">
+      <img src="Mercedes_C.jpg" alt="Voiture 2">
+      <h3>Mercedes Classe C</h3>
+      <p>2019 • Essence • Full Options</p>
+    </div>
+
+    <div class="car-card">
+      <img src="hyundai-tucson.jpg" alt="Voiture 3">
+      <h3>Hyundai Tucson</h3>
+      <p>2021 • SUV • Garantie</p>
+    </div>
+
+  </div>
+</section>
+  <h2>Carte de Fidélité</h2>
+  <p>✔ Rapidité<br>✔ Transparence<br>✔ Qualité<br>✔ Esprit Guinéen</p>
+  <p><strong>+1 Service Gratuit</strong></p>
+</section>
+
+<footer class="footer-pro">
+
+  <div class="footer-container">
+
+    <!-- LOGO + DESCRIPTION -->
+    <div class="footer-col">
+      <h3>Speed Garage PRO</h3>
+      <p>Speed Garage Pro Guinée.</p>
+
+      <a href="https://wa.me/224XXXXXXXXX" target="_blank" class="whatsapp-btn">
+        💬 Contact WhatsApp
+      </a>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Nos Services</h4>
+      <ul>
+        <li onclick="selectAndOpen('Pneumatiques')">Pneumatiques</li>
+        <li onclick="selectAndOpen('Révision éco')">Révision éco</li>
+        <li onclick="selectAndOpen('Freinage')">Freinage</li>
+        <li onclick="selectAndOpen('Climatisation')">Climatisation</li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Conakry, Guinée</p>
+      <p>📞 +224 613 81 63 81</p>
+      <p>✉️ contact@speedgaragepro.com</p>
+    </div>
+
+    <!-- RESEAUX -->
+    <div class="footer-col">
+      <h4>Suivez-nous</h4>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BAS -->
+  <div class="footer-bottom">
+    © 2026 Speed Garage PRO - Tous droits réservés
+  </div>
+
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/224613816381" target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold;">WhatsApp</a>
+
+<!-- MODAL DEVIS -->
+<div id="devisModal" class="modal">
+  <div class="modal-box">
+    <h3>Demande de devis</h3>
+
+    <input type="text" id="d_nom" placeholder="Nom">
+    <input type="email" id="d_email" placeholder="Email">
+    <input type="tel" id="d_tel" placeholder="Téléphone">
+
+    <input type="text" id="d_marque" placeholder="Marque véhicule">
+    <input type="text" id="d_modele" placeholder="Modèle">
+    <input type="number" id="d_annee" placeholder="Année">
+    <input type="number" id="d_km" placeholder="Kilométrage">
+
+    <textarea id="d_probleme" placeholder="Décrivez le problème..."></textarea>
+
+    <button onclick="sendDevis()" class="btn btn-yellow">Envoyer</button>
+    <button onclick="closeDevis()" class="btn">Annuler</button>
+  </div>
+</div>
+
+<!-- MODAL RÉSERVATION -->
+<div id="reservationModal" class="modal">
+  <div class="modal-box">
+    <h3>Réserver un rendez-vous</h3>
+
+    <input type="text" id="name" placeholder="Nom">
+    <input type="email" id="email" placeholder="Email">
+    <input type="date" id="date">
+    <input type="time" id="time">
+
+    <select id="service">
+      <option value="">Choisir service</option>
+      <option>Pneumatiques
+</option>
+      <option>Révision éco</option>
+      <option>Contrôle technique</option>
+      <option>Courroie de distribution</option>
+      <option>Liquide de frein</option>
+      <option>Recharge Climatisation</option>
+      <option>Autre</option>
+    </select>
+
+    <button onclick="sendReservation()" class="btn btn-red">Confirmer</button>
+    <button onclick="closeReservation()" class="btn">Annuler</button>
+  </div>
+</div>
+
+<script>
+/* OUVERTURE / FERMETURE DES MODALS */
+function openDevis() { document.getElementById('devisModal').style.display = 'flex'; }
+function closeDevis() { document.getElementById('devisModal').style.display = 'none'; }
+
+function openReservation() { document.getElementById('reservationModal').style.display = 'flex'; }
+function closeReservation() { document.getElementById('reservationModal').style.display = 'none'; }
+
+/* ENVOI DU DEVIS */
+function sendDevis() {
+  const nom = d_nom.value;
+  const email = d_email.value;
+  const tel = d_tel.value;
+  const marque = d_marque.value;
+  const modele = d_modele.value;
+  const annee = d_annee.value;
+  const km = d_km.value;
+  const probleme = d_probleme.value;
+
+  if(!nom || !email || !probleme){
+    alert('Veuillez remplir les champs obligatoires');
+    return;
+  }
+
+  const message = encodeURIComponent(
+    `Demande de devis 🚗\nNom: ${nom}\nEmail: ${email}\nTel: ${tel}\nVéhicule: ${marque} ${modele} (${annee})\nKM: ${km}\nProblème: ${probleme}`
+  );
+
+  window.open(`https://wa.me/224613816381?text=${message}`, '_blank');
+  alert('Demande envoyée ✅');
+  closeDevis();
+}
+
+/* ENVOI RÉSERVATION */
+function sendReservation() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+  const service = document.getElementById('service').value;
+
+  if(!name || !email || !date || !time || !service){
+    alert('Veuillez remplir tous les champs');
+    return;
+  }
+
+  const subject = encodeURIComponent('Nouvelle réservation garage');
+  const body = encodeURIComponent(
+    `Nom: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nHeure: ${time}`
+  );
+
+  window.open(`mailto:speedgaragepro3@gmail.com?subject=${subject}&body=${body}`);
+
+  const message = encodeURIComponent(
+    `Nouvelle réservation 🚗\nNom: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nHeure: ${time}`
+  );
+
+  window.open(`https://wa.me/224613816381?text=${message}`, '_blank');
+
+  alert('Réservation envoyée ✅');
+  closeReservation();
+}
+
+function showService(type) {
+  const img = document.getElementById("serviceDisplay");
+
+  let src = "";
+
+  if (type === "Pneumatiques") src = "reparation_auto.jpeg";
+  if (type === "Révision éco") src = "diagnostique-electronique.jpeg";
+  if (type === "Contrôle technique") src = "nos-services-complets.jpeg";
+  if (type === "Courroie de distribution") src = "Images/pneus.png";
+
+if (type === "Liquide de frein") src = "climatisation.jpeg";
+if (type === "Recharge Climatisation") src = "climatisation.jpeg";
+
+  img.src = src;
+  img.style.display = "block";
+
+}
+
+function openEntretien() {
+  document.getElementById('entretienModal').style.display = 'flex';
+}
+
+function closeEntretien() {
+  document.getElementById('entretienModal').style.display = 'none';
+}
+
+let selectedService = "";
+
+function selectService(element) {
+  // enlever sélection précédente
+  document.querySelectorAll('.selectable').forEach(el => {
+    el.classList.remove('selected');
+  });
+
+  // ajouter sélection
+  element.classList.add('selected');
+
+  // stocker valeur
+  selectedService = element.innerText;
+}
+function goToReservation() {
+  if (!selectedService) {
+    alert("Veuillez choisir une prestation");
+    return;
+  }
+
+  // fermer modal entretien
+  closeEntretien();
+
+  // ouvrir réservation
+  openReservation();
+
+  // remplir automatiquement le service
+  document.getElementById("service").value = selectedService;
+}
+function quickSelect(btn) {
+  // reset visuel
+  document.querySelectorAll('.service-btn').forEach(b => {
+    b.classList.remove('selected');
+  });
+
+  btn.classList.add('selected');
+
+  const service = btn.innerText;
+
+  // message WhatsApp direct
+  const message = encodeURIComponent(
+    `Bonjour 🚗\nJe souhaite un service : ${service}`
+  );
+
+  window.open(`https://wa.me/224613816381?text=${message}`, '_blank');
+}
+function selectServiceAndReserve(btn) {
+
+  // effet visuel sélection
+  document.querySelectorAll('.service-btn').forEach(b => {
+    b.classList.remove('selected');
+  });
+
+  btn.classList.add('selected');
+
+  const service = btn.innerText;
+
+  // ouvrir la réservation
+  openReservation();
+
+  // remplir automatiquement le champ service
+  document.getElementById("service").value = service;
+}
+function selectAndOpen(service) {
+
+  // ouvrir le formulaire
+  openReservation();
+
+  // attendre que le modal soit visible
+  setTimeout(() => {
+
+    const select = document.getElementById("service");
+
+    // sélectionner automatiquement la bonne option
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === service) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+
+  }, 200);
+}
+const firebaseConfig = {
+  apiKey: "TON_API_KEY",
+  authDomain: "TON_PROJET.firebaseapp.com",
+  projectId: "TON_PROJET",
+  storageBucket: "TON_PROJET.appspot.com",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* ===== SLIDER AUTOMATIQUE ===== */
+
+const images = [
+  "reparation_auto.jpeg",
+  "nos-services-complets.jpeg",
+  "climatisation.jpeg",
+  "Mercedes_C.jpg",
+  "Toyota-RAV4.jpg"
+];
+
+let current = 0;
+
+function changeImage() {
+  current++;
+
+  if(current >= images.length){
+    current = 0;
+  }
+
+  document.getElementById("sliderImage").src = images[current];
+}
+
+/* changement toutes les 3 secondes */
+setInterval(changeImage, 3000);
+
+</script>
+
+</body>
+</html>

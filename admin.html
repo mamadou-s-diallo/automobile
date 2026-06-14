@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Speed Garage PRO</title>
+  <link rel="stylesheet" href="static/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <h1>Administration des services</h1>
+
+  <section class="admin-box">
+    <h2>Ajouter / modifier un service</h2>
+
+    <input type="hidden" id="serviceId">
+
+    <input type="text" id="title" placeholder="Titre du service">
+    <input type="text" id="icon" placeholder="Icône exemple : 🚗">
+    <input type="number" id="displayOrder" placeholder="Ordre d'affichage">
+
+    <textarea id="description" placeholder="Description du service"></textarea>
+
+
+
+    <label>Vidéo du service</label>
+    <input type="file" id="videoFile" accept="video/*">
+
+    <button onclick="saveService()">Enregistrer</button>
+    <button onclick="resetForm()">Annuler</button>
+  </section>
+
+  <section class="admin-box">
+    <h2>Services existants</h2>
+    <div id="servicesList"></div>
+  </section>
+
+  <script src="static/admin.js"></script>
+</body>
+</html>

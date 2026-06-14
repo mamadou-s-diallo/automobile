@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>-->
+<!--<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>-->
+<link rel="stylesheet" href="static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+<body>
+  <header class="header">
+  <!-- LOGO -->
+  <div class="logo-container">
+    <a href="#">
+      <img src="image/logo.png" alt="Speed Garage PRO" class="logo">
+    </a>
+  </div>
+
+  <div class="socials">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+  </div>
+</header>
+
+<nav>
+  <a href="#services">Services</a>
+  <a href="#fidelite">Fidélité</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+
+  <!-- TEXTE -->
+  <div class="hero-text">
+    <h1>L'expertise rapide & premium en Guinée</h1>
+
+    <button class="btn btn-red" onclick="openReservation()">
+      Prendre Rendez-vous
+    </button>
+
+    <button class="btn btn-yellow" onclick="openDevis()">
+      Demander un Devis
+    </button>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="hero-slider">
+    <img id="sliderImage" src="image/" alt="Garage">
+  </div>
+
+</section>
+
+<section id="services" class="section">
+  <h2>Nos Services</h2>
+
+  <div id="servicesButtons" class="features"></div>
+
+  
+  <!-- Image dynamique -->
+  <div id="serviceDetail" class="service-detail" style="display:none;">
+  <div class="service-video">
+    <video id="serviceVideo" controls></video>
+  </div>
+
+  <div class="service-text">
+    <h3 id="serviceTitle"></h3>
+    <p id="serviceDescription"></p>
+  </div>
+</div>
+
+</section>
+
+
+<section id="fidelite" class="section">
+  <!-- VOITURES D'OCCASION -->
+<section class="section">
+  <h2>🚘 Voitures d’Occasion</h2>
+
+  <div class="car-slider">
+
+    <div class="car-card">
+      <img src="image/Toyota-RAV4.jpg" alt="Voiture 1">
+      <h3>Toyota RAV4</h3>
+      <p>2020 • Automatique • Diesel</p>
+    </div>
+
+    <div class="car-card">
+      <img src="image/Mercedes_C.jpg" alt="Voiture 2">
+      <h3>Mercedes Classe C</h3>
+      <p>2019 • Essence • Full Options</p>
+    </div>
+
+    <div class="car-card">
+      <img src="image/hyundai-tucson.jpg" alt="Voiture 3">
+      <h3>Hyundai Tucson</h3>
+      <p>2021 • SUV • Garantie</p>
+    </div>
+
+  </div>
+</section>
+  <h2>Carte de Fidélité</h2>
+  <p>✔ Rapidité<br>✔ Transparence<br>✔ Qualité<br>✔ Esprit Guinéen</p>
+  <p><strong>+1 Service Gratuit</strong></p>
+</section>
+
+<footer class="footer-pro">
+
+  <div class="footer-container">
+
+    <!-- LOGO + DESCRIPTION -->
+    <div class="footer-col">
+      <h3>Speed Garage PRO</h3>
+      <p>Speed Garage Pro Guinée.</p>
+
+      <a href="https://wa.me/224XXXXXXXXX" target="_blank" class="whatsapp-btn">
+        💬 Contact WhatsApp
+      </a>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Nos Services</h4>
+      <ul>
+        <li onclick="selectAndOpen('Pneumatiques')">Pneumatiques</li>
+        <li onclick="selectAndOpen('Révision éco')">Révision éco</li>
+        <li onclick="selectAndOpen('Freinage')">Freinage</li>
+        <li onclick="selectAndOpen('Climatisation')">Climatisation</li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Conakry, Guinée</p>
+      <p>📞 +224 613 81 63 81</p>
+      <p>✉️ contact@speedgaragepro.com</p>
+    </div>
+
+    <!-- RESEAUX -->
+    <div class="footer-col">
+      <h4>Suivez-nous</h4>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BAS -->
+  <div class="footer-bottom">
+    © 2026 Speed Garage PRO - Tous droits réservés
+  </div>
+
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/224613816381" target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold;">WhatsApp</a>
+
+<!-- MODAL DEVIS -->
+<div id="devisModal" class="modal">
+  <div class="modal-box">
+    <h3>Demande de devis</h3>
+
+    <input type="text" id="d_nom" placeholder="Nom">
+    <input type="email" id="d_email" placeholder="Email">
+    <input type="tel" id="d_tel" placeholder="Téléphone">
+
+    <input type="text" id="d_marque" placeholder="Marque véhicule">
+    <input type="text" id="d_modele" placeholder="Modèle">
+    <input type="number" id="d_annee" placeholder="Année">
+    <input type="number" id="d_km" placeholder="Kilométrage">
+
+    <textarea id="d_probleme" placeholder="Décrivez le problème..."></textarea>
+
+    <button onclick="sendDevis()" class="btn btn-yellow">Envoyer</button>
+    <button onclick="closeDevis()" class="btn">Annuler</button>
+  </div>
+</div>
+
+<!-- MODAL RÉSERVATION -->
+<div id="reservationModal" class="modal">
+  <div class="modal-box">
+    <h3>Réserver un rendez-vous</h3>
+
+    <input type="text" id="name" placeholder="Nom">
+    <input type="email" id="email" placeholder="Email">
+    <input type="date" id="date">
+    <input type="time" id="time">
+
+    <select id="service">
+      <option value="">Choisir service</option>
+      <option>Pneumatiques
+</option>
+      <option>Révision éco</option>
+      <option>Contrôle technique</option>
+      <option>Courroie de distribution</option>
+      <option>Liquide de frein</option>
+      <option>Recharge Climatisation</option>
+      <option>Autre</option>
+    </select>
+
+    <button onclick="sendReservation()" class="btn btn-red">Confirmer</button>
+    <button onclick="closeReservation()" class="btn">Annuler</button>
+  </div>
+</div>
+
+<script src="static/java.js"></script>
+</body>
+</html>
