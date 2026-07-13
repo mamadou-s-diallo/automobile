@@ -1,255 +1,524 @@
-
-/* OUVERTURE / FERMETURE DES MODALS */
 const SUPABASE_URL = "https://dzjlvrsemmnvzrumqiqr.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_-aYOUBL93nEwcBBtcYuSWQ_N7X1XYxd";
-
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function openDevis() { document.getElementById('devisModal').style.display = 'flex'; }
-function closeDevis() { document.getElementById('devisModal').style.display = 'none'; }
+const WHATSAPP_NUMBER = "224613816381";
 
-function openReservation() { document.getElementById('reservationModal').style.display = 'flex'; }
-function closeReservation() { document.getElementById('reservationModal').style.display = 'none'; }
+let services = [];
+let currentService = null;
 
-/* ENVOI DU DEVIS */
+document.addEventListener("DOMContentLoaded", () => {
+  setupMobileMenu();
+  setupModalClosing();
+
+  const page = document.body.dataset.page;
+
+  if (page === "home") {
+    initializeHomePage();
+  }
+
+  if (page === "service") {
+    initializeServicePage();
+  }
+});
+
+async function initializeHomePage() {
+  await loadServicesForHome();
+  startHeroSlider();
+}
+
+async function initializeServicePage() {
+  await loadCurrentService();
+}
+
+function setupMobileMenu() {
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("mainNav");
+
+  if (!toggle || !nav) {
+    return;
+  }
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+
+    const icon = toggle.querySelector("i");
+    if (icon) {
+      icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+    }
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+
+      const icon = toggle.querySelector("i");
+      if (icon) {
+        icon.className = "fa-solid fa-bars";
+      }
+    });
+  });
+}
+
+function setupModalClosing() {
+  document.querySelectorAll(".modal").forEach((modal) => {
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal(modal.id);
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document.querySelectorAll(".modal.is-open").forEach((modal) => {
+        closeModal(modal.id);
+      });
+    }
+  });
+}
+
+function openModal(id) {
+  const modal = document.getElementById(id);
+
+  if (!modal) {
+    return;
+  }
+
+  modal.classList.add("is-open");
+  document.body.classList.add("modal-open");
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+
+  if (!modal) {
+    return;
+  }
+
+  modal.classList.remove("is-open");
+
+  if (!document.querySelector(".modal.is-open")) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+function openDevis() {
+  openModal("devisModal");
+}
+
+function closeDevis() {
+  closeModal("devisModal");
+}
+
+function openReservation(serviceTitle = "") {
+  openModal("reservationModal");
+
+  if (serviceTitle) {
+    const select = document.getElementById("service");
+    if (select) {
+      select.value = serviceTitle;
+    }
+  }
+}
+
+function closeReservation() {
+  closeModal("reservationModal");
+}
+
+function getValue(id) {
+  const element = document.getElementById(id);
+  return element ? element.value.trim() : "";
+}
+
 function sendDevis() {
-  const nom = d_nom.value;
-  const email = d_email.value;
-  const tel = d_tel.value;
-  const marque = d_marque.value;
-  const modele = d_modele.value;
-  const annee = d_annee.value;
-  const km = d_km.value;
-  const probleme = d_probleme.value;
+  const nom = getValue("d_nom");
+  const email = getValue("d_email");
+  const tel = getValue("d_tel");
+  const marque = getValue("d_marque");
+  const modele = getValue("d_modele");
+  const annee = getValue("d_annee");
+  const km = getValue("d_km");
+  const probleme = getValue("d_probleme");
 
-  if(!nom || !email || !probleme){
-    alert('Veuillez remplir les champs obligatoires');
+  if (!nom || !email || !probleme) {
+    alert("Veuillez remplir le nom, l’adresse e-mail et la description du problème.");
     return;
   }
 
   const message = encodeURIComponent(
-    `Demande de devis 🚗\nNom: ${nom}\nEmail: ${email}\nTel: ${tel}\nVéhicule: ${marque} ${modele} (${annee})\nKM: ${km}\nProblème: ${probleme}`
+    `Demande de devis 🚗
+Nom : ${nom}
+E-mail : ${email}
+Téléphone : ${tel || "Non renseigné"}
+Véhicule : ${marque || "Non renseigné"} ${modele || ""} ${annee ? `(${annee})` : ""}
+Kilométrage : ${km || "Non renseigné"}
+Problème : ${probleme}`
   );
 
-  window.open(`https://wa.me/224613816381?text=${message}`, '_blank');
-  alert('Demande envoyée ✅');
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    "_blank",
+    "noopener"
+  );
+
   closeDevis();
 }
 
-/* ENVOI RÉSERVATION */
 function sendReservation() {
-  const name = document.getElementById('name').value;
-  const email = document.getElementById('email').value;
-  const date = document.getElementById('date').value;
-  const time = document.getElementById('time').value;
-  const service = document.getElementById('service').value;
+  const name = getValue("name");
+  const email = getValue("email");
+  const date = getValue("date");
+  const time = getValue("time");
+  const service = getValue("service");
 
-  if(!name || !email || !date || !time || !service){
-    alert('Veuillez remplir tous les champs');
+  if (!name || !email || !date || !time || !service) {
+    alert("Veuillez remplir tous les champs de la réservation.");
     return;
   }
 
-  const subject = encodeURIComponent('Nouvelle réservation garage');
-  const body = encodeURIComponent(
-    `Nom: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nHeure: ${time}`
-  );
-
-  window.open(`mailto:speedgaragepro3@gmail.com?subject=${subject}&body=${body}`);
-
   const message = encodeURIComponent(
-    `Nouvelle réservation 🚗\nNom: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nHeure: ${time}`
+    `Nouvelle réservation 🚗
+Nom : ${name}
+E-mail : ${email}
+Service : ${service}
+Date : ${date}
+Heure : ${time}`
   );
 
-  window.open(`https://wa.me/224613816381?text=${message}`, '_blank');
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    "_blank",
+    "noopener"
+  );
 
-  alert('Réservation envoyée ✅');
   closeReservation();
 }
 
-
-let services = [];
-
-async function loadServices() {
+async function fetchServices() {
   const { data, error } = await supabaseClient
     .from("services")
     .select("*")
+    .order("display_order", { ascending: true, nullsFirst: false })
     .order("created_at", { ascending: true });
 
   if (error) {
-    console.error(error);
-    alert("Erreur lors du chargement des services depuis Supabase");
-    return;
+    throw error;
   }
 
-  services = data;
+  services = data || [];
+  return services;
+}
+
+async function loadServicesForHome() {
   const container = document.getElementById("servicesButtons");
-container.innerHTML = "";
+  const select = document.getElementById("service");
 
-services.forEach(service => {
-  const button = document.createElement("button");
-  button.className = "btn btn-red";
-  button.textContent = `${service.icon || ""} ${service.title}`;
+  try {
+    const data = await fetchServices();
 
-  button.onclick = () => showService(service.title);
+    if (container) {
+      container.innerHTML = "";
 
-  container.appendChild(button);
-});
-}
-
-async function showService(type) {
-  if (services.length === 0) {
-    await loadServices();
-  }
-
-  const service = services.find(s => s.title === type);
-
-  if (!service) {
-    alert("Service introuvable dans Supabase : " + type);
-    return;
-  }
-
-  document.getElementById("serviceDetail").style.display = "flex";
-  document.getElementById("serviceTitle").textContent = service.title;
-  document.getElementById("serviceDescription").textContent = service.description;
-
-  const video = document.getElementById("serviceVideo");
-
-  if (service.video_url) {
-    video.src = service.video_url;
-    video.style.display = "block";
-  } else {
-    video.removeAttribute("src");
-    video.style.display = "none";
-  }
-}
-
-loadServices();
-
-function openEntretien() {
-  document.getElementById('entretienModal').style.display = 'flex';
-}
-
-function closeEntretien() {
-  document.getElementById('entretienModal').style.display = 'none';
-}
-
-let selectedService = "";
-
-function selectService(element) {
-  // enlever sélection précédente
-  document.querySelectorAll('.selectable').forEach(el => {
-    el.classList.remove('selected');
-  });
-
-  // ajouter sélection
-  element.classList.add('selected');
-
-  // stocker valeur
-  selectedService = element.innerText;
-}
-function goToReservation() {
-  if (!selectedService) {
-    alert("Veuillez choisir une prestation");
-    return;
-  }
-
-  // fermer modal entretien
-  closeEntretien();
-
-  // ouvrir réservation
-  openReservation();
-
-  // remplir automatiquement le service
-  document.getElementById("service").value = selectedService;
-}
-function quickSelect(btn) {
-  // reset visuel
-  document.querySelectorAll('.service-btn').forEach(b => {
-    b.classList.remove('selected');
-  });
-
-  btn.classList.add('selected');
-
-  const service = btn.innerText;
-
-  // message WhatsApp direct
-  const message = encodeURIComponent(
-    `Bonjour 🚗\nJe souhaite un service : ${service}`
-  );
-
-  window.open(`https://wa.me/224613816381?text=${message}`, '_blank');
-}
-function selectServiceAndReserve(btn) {
-
-  // effet visuel sélection
-  document.querySelectorAll('.service-btn').forEach(b => {
-    b.classList.remove('selected');
-  });
-
-  btn.classList.add('selected');
-
-  const service = btn.innerText;
-
-  // ouvrir la réservation
-  openReservation();
-
-  // remplir automatiquement le champ service
-  document.getElementById("service").value = service;
-}
-function selectAndOpen(service) {
-
-  // ouvrir le formulaire
-  openReservation();
-
-  // attendre que le modal soit visible
-  setTimeout(() => {
-
-    const select = document.getElementById("service");
-
-    // sélectionner automatiquement la bonne option
-    for (let i = 0; i < select.options.length; i++) {
-      if (select.options[i].value === service) {
-        select.selectedIndex = i;
-        break;
+      if (data.length === 0) {
+        container.innerHTML = `
+          <div class="error-card">
+            <i class="fa-solid fa-circle-info"></i>
+            Aucune prestation n’est disponible pour le moment.
+          </div>
+        `;
+      } else {
+        data.forEach((service) => {
+          container.appendChild(createServiceCard(service));
+        });
       }
     }
 
-  }, 200);
+    if (select) {
+      fillServiceSelect(select, data);
+    }
+  } catch (error) {
+    console.error("Erreur lors du chargement des services :", error);
+
+    if (container) {
+      container.innerHTML = `
+        <div class="error-card">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          Impossible de charger les services. Veuillez réessayer plus tard.
+        </div>
+      `;
+    }
+
+    if (select) {
+      select.innerHTML = '<option value="">Services indisponibles</option>';
+    }
+  }
 }
-/*const firebaseConfig = {
-  apiKey: "TON_API_KEY",
-  authDomain: "TON_PROJET.firebaseapp.com",
-  projectId: "TON_PROJET",
-  storageBucket: "TON_PROJET.appspot.com",
-  messagingSenderId: "XXXX",
-  appId: "XXXX"
-};
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();*/
+function createServiceCard(service) {
+  const link = document.createElement("a");
+  link.className = "service-card";
+  link.href = `service.html?id=${encodeURIComponent(service.id)}`;
 
-/* ===== SLIDER AUTOMATIQUE ===== */
+  const icon = service.icon ? escapeHtml(service.icon) : "🔧";
+  const title = escapeHtml(service.title || "Service automobile");
+  const summary = escapeHtml(createSummary(service.description));
 
-const images = [
-  "image/reparation_auto.jpeg",
-  "image/nos-services-complets.jpeg",
-  "image/climatisation.jpeg",
-  "image/Mercedes_C.jpg",
-  "image/Toyota-RAV4.jpg"
-];
+  link.innerHTML = `
+    <div class="service-card-icon">${icon}</div>
+    <h3>${title}</h3>
+    <p>${summary}</p>
+    <span class="service-card-link">
+      Découvrir la prestation
+      <i class="fa-solid fa-arrow-right"></i>
+    </span>
+  `;
 
-let current = 0;
+  return link;
+}
 
-function changeImage() {
-  current++;
+function fillServiceSelect(select, data) {
+  select.innerHTML = '<option value="">Choisir un service</option>';
 
-  if(current >= images.length){
-    current = 0;
+  data.forEach((service) => {
+    const option = document.createElement("option");
+    option.value = service.title;
+    option.textContent = `${service.icon || ""} ${service.title}`.trim();
+    select.appendChild(option);
+  });
+
+  const other = document.createElement("option");
+  other.value = "Autre";
+  other.textContent = "Autre";
+  select.appendChild(other);
+}
+
+function createSummary(text, maxLength = 125) {
+  const normalized = String(text || "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!normalized) {
+    return "Découvrez cette prestation proposée par Speed Garage PRO.";
   }
 
-  document.getElementById("sliderImage").src = images[current];
+  if (normalized.length <= maxLength) {
+    return normalized;
+  }
+
+  return `${normalized.slice(0, maxLength).trim()}…`;
 }
 
-/* changement toutes les 3 secondes */
-setInterval(changeImage, 3000);
+async function loadCurrentService() {
+  const loading = document.getElementById("serviceLoading");
+  const content = document.getElementById("serviceContent");
+  const errorBox = document.getElementById("serviceError");
+
+  const params = new URLSearchParams(window.location.search);
+  const serviceId = params.get("id");
+
+  if (!serviceId) {
+    showServiceError(loading, content, errorBox);
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("services")
+      .select("*")
+      .eq("id", serviceId)
+      .single();
+
+    if (error || !data) {
+      throw error || new Error("Service introuvable");
+    }
+
+    currentService = data;
+    renderCurrentService(data);
+
+    if (loading) {
+      loading.style.display = "none";
+    }
+
+    if (errorBox) {
+      errorBox.hidden = true;
+    }
+
+    if (content) {
+      content.hidden = false;
+    }
+  } catch (error) {
+    console.error("Erreur lors du chargement du service :", error);
+    showServiceError(loading, content, errorBox);
+  }
+}
+
+function renderCurrentService(service) {
+  const title = document.getElementById("serviceTitle");
+  const description = document.getElementById("serviceDescription");
+  const icon = document.getElementById("serviceIcon");
+  const image = document.getElementById("serviceImage");
+  const video = document.getElementById("serviceVideo");
+
+  document.title = `${service.title} | Speed Garage PRO`;
+
+  if (title) {
+    title.textContent = service.title || "Service automobile";
+  }
+
+  if (description) {
+    description.textContent =
+      service.description ||
+      "Contactez Speed Garage PRO pour obtenir davantage d’informations sur cette prestation.";
+  }
+
+  if (icon) {
+    icon.textContent = service.icon || "🔧";
+  }
+
+  if (image) {
+    const localImage = chooseServiceImage(service.title);
+    image.src = localImage;
+    image.alt = `Illustration du service ${service.title || "automobile"}`;
+    image.hidden = false;
+  }
+
+  if (video && service.video_url) {
+    video.src = service.video_url;
+    video.hidden = false;
+
+    if (image) {
+      image.hidden = true;
+    }
+  }
+}
+
+function showServiceError(loading, content, errorBox) {
+  if (loading) {
+    loading.style.display = "none";
+  }
+
+  if (content) {
+    content.hidden = true;
+  }
+
+  if (errorBox) {
+    errorBox.hidden = false;
+  }
+}
+
+function normalizeText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function chooseServiceImage(title) {
+  const normalized = normalizeText(title);
+
+  if (normalized.includes("clim")) {
+    return "image/climatisation.jpeg";
+  }
+
+  if (
+    normalized.includes("pneu") ||
+    normalized.includes("roue")
+  ) {
+    return "image/reparation_auto.jpeg";
+  }
+
+  if (
+    normalized.includes("diagnostic") ||
+    normalized.includes("controle")
+  ) {
+    return "image/diagnostic_auto.jpg";
+  }
+
+  if (
+    normalized.includes("revision") ||
+    normalized.includes("entretien")
+  ) {
+    return "image/nos-services-complets.jpeg";
+  }
+
+  if (
+    normalized.includes("frein") ||
+    normalized.includes("courroie")
+  ) {
+    return "image/service.png";
+  }
+
+  return "image/nos-services-complets.jpeg";
+}
+
+function reserveCurrentService() {
+  if (!currentService) {
+    return;
+  }
+
+  const message = encodeURIComponent(
+    `Bonjour, je souhaite prendre rendez-vous pour le service : ${currentService.title}.`
+  );
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    "_blank",
+    "noopener"
+  );
+}
+
+function quoteCurrentService() {
+  if (!currentService) {
+    return;
+  }
+
+  const message = encodeURIComponent(
+    `Bonjour, je souhaite demander un devis pour le service : ${currentService.title}.`
+  );
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    "_blank",
+    "noopener"
+  );
+}
+
+function startHeroSlider() {
+  const sliderImage = document.getElementById("sliderImage");
+
+  if (!sliderImage) {
+    return;
+  }
+
+  const images = [
+    "image/reparation_auto.jpeg",
+    "image/nos-services-complets.jpeg",
+    "image/climatisation.jpeg",
+    "image/Mercedes_C.jpg",
+    "image/Toyota-RAV4.jpg"
+  ];
+
+  let current = 0;
+
+  window.setInterval(() => {
+    current = (current + 1) % images.length;
+    sliderImage.style.opacity = "0";
+
+    window.setTimeout(() => {
+      sliderImage.src = images[current];
+      sliderImage.style.opacity = "1";
+    }, 220);
+  }, 3500);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Service | Speed Garage PRO</title>
+  <meta
+    name="description"
+    content="Découvrez les prestations automobiles proposées par Speed Garage PRO à Conakry."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  >
+  <link rel="stylesheet" href="static/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/java.js" defer></script>
+</head>
+
+<body data-page="service">
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="index.html" aria-label="Accueil Speed Garage PRO">
+        <img src="image/logo.png" alt="Logo Speed Garage PRO">
+        <div class="brand-text">
+          <strong>Speed Garage</strong>
+          <span>PRO</span>
+        </div>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html#accueil">Accueil</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#occasion">Occasions</a>
+        <a href="index.html#fidelite">Fidélité</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-socials" aria-label="Réseaux sociaux">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="service-page">
+    <section class="service-page-hero">
+      <div class="service-page-container">
+        <a class="back-link" href="index.html#services">
+          <i class="fa-solid fa-arrow-left"></i>
+          Retour aux services
+        </a>
+
+        <div id="serviceLoading" class="service-loading">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Chargement de la prestation…</p>
+        </div>
+
+        <div id="serviceError" class="service-error" hidden>
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <h1>Service introuvable</h1>
+          <p>
+            La prestation demandée n’existe pas ou n’est plus disponible.
+          </p>
+          <a class="btn btn-primary" href="index.html#services">
+            Voir tous les services
+          </a>
+        </div>
+
+        <article id="serviceContent" class="service-showcase" hidden>
+          <div class="service-media">
+            <img
+              id="serviceImage"
+              src="image/nos-services-complets.jpeg"
+              alt=""
+            >
+
+            <video
+              id="serviceVideo"
+              controls
+              playsinline
+              preload="metadata"
+              hidden
+            ></video>
+
+            <div class="service-media-label">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              Expertise Speed Garage PRO
+            </div>
+          </div>
+
+          <div class="service-copy">
+            <div class="service-icon-large" id="serviceIcon">
+              <i class="fa-solid fa-car-wrench"></i>
+            </div>
+
+            <p class="section-kicker">Notre prestation</p>
+            <h1 id="serviceTitle">Service automobile</h1>
+            <p id="serviceDescription" class="service-description"></p>
+
+            <div class="service-benefits">
+              <div>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Diagnostic précis</span>
+              </div>
+              <div>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Intervention professionnelle</span>
+              </div>
+              <div>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Conseils transparents</span>
+              </div>
+            </div>
+
+            <div class="service-actions">
+              <button class="btn btn-primary" type="button" onclick="reserveCurrentService()">
+                <i class="fa-solid fa-calendar-check"></i>
+                Prendre rendez-vous
+              </button>
+
+              <button class="btn btn-secondary" type="button" onclick="quoteCurrentService()">
+                <i class="fa-brands fa-whatsapp"></i>
+                Demander un devis
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section service-help">
+      <div class="service-help-card">
+        <div>
+          <p class="section-kicker">Besoin d’un conseil ?</p>
+          <h2>Nous vous aidons à choisir la bonne intervention</h2>
+          <p>
+            Expliquez-nous le problème rencontré avec votre véhicule.
+            Notre équipe vous orientera vers la prestation la plus adaptée.
+          </p>
+        </div>
+
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/224613816381"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          Parler à un conseiller
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-pro" id="contact">
+    <div class="footer-container">
+      <div class="footer-col footer-about">
+        <a class="brand footer-brand" href="index.html">
+          <img src="image/logo.png" alt="Logo Speed Garage PRO">
+          <div class="brand-text">
+            <strong>Speed Garage</strong>
+            <span>PRO</span>
+          </div>
+        </a>
+
+        <p>
+          Votre partenaire pour l’entretien, le diagnostic et la réparation
+          automobile à Conakry.
+        </p>
+
+        <a
+          href="https://wa.me/224613816381"
+          target="_blank"
+          rel="noopener"
+          class="whatsapp-btn"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          Contact WhatsApp
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html#accueil">Accueil</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#occasion">Occasions</a></li>
+          <li><a href="index.html#fidelite">Fidélité</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Conakry, Guinée</p>
+        <p><i class="fa-solid fa-phone"></i> +224 613 81 63 81</p>
+        <p><i class="fa-solid fa-envelope"></i> contact@speedgaragepro.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Suivez-nous</h3>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Speed Garage PRO — Tous droits réservés
+    </div>
+  </footer>
+
+  <a
+    class="floating-whatsapp"
+    href="https://wa.me/224613816381"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contacter Speed Garage PRO sur WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</body>
+</html>

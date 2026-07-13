@@ -1,0 +1,9 @@
+FICHIERS À REMPLACER / AJOUTER
+
+1. Remplacer index.html par le nouveau index.html.
+2. Ajouter service.html à la racine du dépôt.
+3. Remplacer static/style.css.
+4. Remplacer static/java.js.
+5. Ne pas modifier admin.html, static/admin.css ni static/admin.js.
+
+La page service.html récupère automatiquement la prestation choisie dans Supabase grâce à son identifiant.

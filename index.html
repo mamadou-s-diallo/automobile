@@ -1,219 +1,412 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<!-- <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>-->
-<!--<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>-->
-<link rel="stylesheet" href="static/style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Speed Garage PRO | Garage automobile en Guinée</title>
+  <meta
+    name="description"
+    content="Speed Garage PRO : entretien, diagnostic, pneumatiques, climatisation et services automobiles à Conakry."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  >
+  <link rel="stylesheet" href="static/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="static/java.js" defer></script>
 </head>
-<body>
-  <header class="header">
-  <!-- LOGO -->
-  <div class="logo-container">
-    <a href="#">
-      <img src="image/logo.png" alt="Speed Garage PRO" class="logo">
-    </a>
-  </div>
 
-  <div class="socials">
-    <a href="#"><i class="fab fa-facebook-f"></i></a>
-    <a href="#"><i class="fab fa-instagram"></i></a>
-    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-    <a href="#"><i class="fab fa-tiktok"></i></a>
-  </div>
-</header>
-
-<nav>
-  <a href="#services">Services</a>
-  <a href="#fidelite">Fidélité</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<section class="hero">
-
-  <!-- TEXTE -->
-  <div class="hero-text">
-    <h1>L'expertise rapide & premium en Guinée</h1>
-
-    <button class="btn btn-red" onclick="openReservation()">
-      Prendre Rendez-vous
-    </button>
-
-    <button class="btn btn-yellow" onclick="openDevis()">
-      Demander un Devis
-    </button>
-  </div>
-
-  <!-- SLIDER -->
-  <div class="hero-slider">
-    <img id="sliderImage" src="image/" alt="Garage">
-  </div>
-
-</section>
-
-<section id="services" class="section">
-  <h2>Nos Services</h2>
-
-  <div id="servicesButtons" class="features"></div>
-
-  
-  <!-- Image dynamique -->
-  <div id="serviceDetail" class="service-detail" style="display:none;">
-  <div class="service-video">
-    <video id="serviceVideo" controls></video>
-  </div>
-
-  <div class="service-text">
-    <h3 id="serviceTitle"></h3>
-    <p id="serviceDescription"></p>
-  </div>
-</div>
-
-</section>
-
-
-<section id="fidelite" class="section">
-  <!-- VOITURES D'OCCASION -->
-<section class="section">
-  <h2>🚘 Voitures d’Occasion</h2>
-
-  <div class="car-slider">
-
-    <div class="car-card">
-      <img src="image/Toyota-RAV4.jpg" alt="Voiture 1">
-      <h3>Toyota RAV4</h3>
-      <p>2020 • Automatique • Diesel</p>
-    </div>
-
-    <div class="car-card">
-      <img src="image/Mercedes_C.jpg" alt="Voiture 2">
-      <h3>Mercedes Classe C</h3>
-      <p>2019 • Essence • Full Options</p>
-    </div>
-
-    <div class="car-card">
-      <img src="image/hyundai-tucson.jpg" alt="Voiture 3">
-      <h3>Hyundai Tucson</h3>
-      <p>2021 • SUV • Garantie</p>
-    </div>
-
-  </div>
-</section>
-  <h2>Carte de Fidélité</h2>
-  <p>✔ Rapidité<br>✔ Transparence<br>✔ Qualité<br>✔ Esprit Guinéen</p>
-  <p><strong>+1 Service Gratuit</strong></p>
-</section>
-
-<footer class="footer-pro">
-
-  <div class="footer-container">
-
-    <!-- LOGO + DESCRIPTION -->
-    <div class="footer-col">
-      <h3>Speed Garage PRO</h3>
-      <p>Speed Garage Pro Guinée.</p>
-
-      <a href="https://wa.me/224XXXXXXXXX" target="_blank" class="whatsapp-btn">
-        💬 Contact WhatsApp
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="index.html" aria-label="Accueil Speed Garage PRO">
+        <img src="image/logo.png" alt="Logo Speed Garage PRO">
+        <div class="brand-text">
+          <strong>Speed Garage</strong>
+          <span>PRO</span>
+        </div>
       </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#occasion">Occasions</a>
+        <a href="#fidelite">Fidélité</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-socials" aria-label="Réseaux sociaux">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
     </div>
+  </header>
 
-    <!-- SERVICES -->
-    <div class="footer-col">
-      <h4>Nos Services</h4>
-      <ul>
-        <li onclick="selectAndOpen('Pneumatiques')">Pneumatiques</li>
-        <li onclick="selectAndOpen('Révision éco')">Révision éco</li>
-        <li onclick="selectAndOpen('Freinage')">Freinage</li>
-        <li onclick="selectAndOpen('Climatisation')">Climatisation</li>
-      </ul>
-    </div>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-overlay"></div>
 
-    <!-- CONTACT -->
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <p>📍 Conakry, Guinée</p>
-      <p>📞 +224 613 81 63 81</p>
-      <p>✉️ contact@speedgaragepro.com</p>
-    </div>
+      <div class="hero-container">
+        <div class="hero-content">
+          <p class="eyebrow">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Votre spécialiste automobile à Conakry
+          </p>
 
-    <!-- RESEAUX -->
-    <div class="footer-col">
-      <h4>Suivez-nous</h4>
+          <h1>
+            L’expertise automobile
+            <span>rapide et premium</span>
+            en Guinée
+          </h1>
 
-      <div class="socials">
-        <a href="#"><i class="fab fa-facebook-f"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-        <a href="#"><i class="fab fa-tiktok"></i></a>
+          <p class="hero-description">
+            Entretien, diagnostic, réparation et accompagnement automobile
+            avec une équipe professionnelle, réactive et à votre écoute.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" onclick="openReservation()">
+              <i class="fa-solid fa-calendar-check"></i>
+              Prendre rendez-vous
+            </button>
+
+            <button class="btn btn-secondary" type="button" onclick="openDevis()">
+              <i class="fa-solid fa-file-invoice"></i>
+              Demander un devis
+            </button>
+          </div>
+
+          <div class="hero-highlights">
+            <div>
+              <i class="fa-solid fa-gauge-high"></i>
+              <span>Service rapide</span>
+            </div>
+            <div>
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Travail soigné</span>
+            </div>
+            <div>
+              <i class="fa-solid fa-comments"></i>
+              <span>Conseils transparents</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              id="sliderImage"
+              src="image/reparation_auto.jpeg"
+              alt="Atelier automobile Speed Garage PRO"
+            >
+            <div class="image-badge">
+              <i class="fa-solid fa-car-side"></i>
+              <span>Diagnostic & entretien complet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Avantages">
+      <div class="trust-item">
+        <i class="fa-solid fa-bolt"></i>
+        <div>
+          <strong>Rapidité</strong>
+          <span>Une prise en charge efficace</span>
+        </div>
       </div>
 
+      <div class="trust-item">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <div>
+          <strong>Diagnostic précis</strong>
+          <span>Des interventions adaptées</span>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <i class="fa-solid fa-handshake"></i>
+        <div>
+          <strong>Transparence</strong>
+          <span>Des explications claires</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="section-heading">
+        <p class="section-kicker">Nos prestations</p>
+        <h2>Des services adaptés à votre véhicule</h2>
+        <p>
+          Sélectionnez une prestation pour consulter sa présentation complète
+          sur une page dédiée.
+        </p>
+      </div>
+
+      <div class="services-grid" id="servicesButtons">
+        <div class="loading-card">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          Chargement des services…
+        </div>
+      </div>
+    </section>
+
+    <section class="section cars-section" id="occasion">
+      <div class="section-heading">
+        <p class="section-kicker">Sélection automobile</p>
+        <h2>Voitures d’occasion</h2>
+        <p>Découvrez quelques véhicules proposés par Speed Garage PRO.</p>
+      </div>
+
+      <div class="cars-grid">
+        <article class="car-card">
+          <div class="car-image">
+            <img src="image/Toyota-RAV4.jpg" alt="Toyota RAV4">
+            <span>Disponible</span>
+          </div>
+          <div class="car-content">
+            <h3>Toyota RAV4</h3>
+            <p>2020 • Automatique • Diesel</p>
+            <a
+              href="https://wa.me/224613816381?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20Toyota%20RAV4."
+              target="_blank"
+              rel="noopener"
+            >
+              Demander des informations
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="image/Mercedes_C.jpg" alt="Mercedes Classe C">
+            <span>Disponible</span>
+          </div>
+          <div class="car-content">
+            <h3>Mercedes Classe C</h3>
+            <p>2019 • Essence • Full Options</p>
+            <a
+              href="https://wa.me/224613816381?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20Mercedes%20Classe%20C."
+              target="_blank"
+              rel="noopener"
+            >
+              Demander des informations
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="image/hyundai-tucson.jpg" alt="Hyundai Tucson">
+            <span>Disponible</span>
+          </div>
+          <div class="car-content">
+            <h3>Hyundai Tucson</h3>
+            <p>2021 • SUV • Garantie</p>
+            <a
+              href="https://wa.me/224613816381?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20Hyundai%20Tucson."
+              target="_blank"
+              rel="noopener"
+            >
+              Demander des informations
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section loyalty-section" id="fidelite">
+      <div class="loyalty-card">
+        <div class="loyalty-content">
+          <p class="section-kicker">Programme fidélité</p>
+          <h2>Votre confiance mérite d’être récompensée</h2>
+          <p>
+            Profitez d’un suivi régulier de votre véhicule et bénéficiez
+            d’avantages réservés aux clients fidèles de Speed Garage PRO.
+          </p>
+
+          <div class="loyalty-features">
+            <span><i class="fa-solid fa-check"></i> Rapidité</span>
+            <span><i class="fa-solid fa-check"></i> Transparence</span>
+            <span><i class="fa-solid fa-check"></i> Qualité</span>
+            <span><i class="fa-solid fa-check"></i> Esprit guinéen</span>
+          </div>
+
+          <button class="btn btn-primary" type="button" onclick="openReservation()">
+            Réserver une prestation
+          </button>
+        </div>
+
+        <div class="loyalty-offer">
+          <span>Avantage fidélité</span>
+          <strong>+1</strong>
+          <p>service gratuit</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-pro" id="contact">
+    <div class="footer-container">
+      <div class="footer-col footer-about">
+        <a class="brand footer-brand" href="index.html">
+          <img src="image/logo.png" alt="Logo Speed Garage PRO">
+          <div class="brand-text">
+            <strong>Speed Garage</strong>
+            <span>PRO</span>
+          </div>
+        </a>
+
+        <p>
+          Votre partenaire pour l’entretien, le diagnostic et la réparation
+          automobile à Conakry.
+        </p>
+
+        <a
+          href="https://wa.me/224613816381"
+          target="_blank"
+          rel="noopener"
+          class="whatsapp-btn"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          Contact WhatsApp
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#occasion">Occasions</a></li>
+          <li><a href="#fidelite">Fidélité</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Conakry, Guinée</p>
+        <p><i class="fa-solid fa-phone"></i> +224 613 81 63 81</p>
+        <p><i class="fa-solid fa-envelope"></i> contact@speedgaragepro.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Suivez-nous</h3>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
     </div>
 
+    <div class="footer-bottom">
+      © 2026 Speed Garage PRO — Tous droits réservés
+    </div>
+  </footer>
+
+  <a
+    class="floating-whatsapp"
+    href="https://wa.me/224613816381"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contacter Speed Garage PRO sur WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <div id="devisModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="devisTitle">
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="closeDevis()" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h2 id="devisTitle">Demande de devis</h2>
+      <p>Renseignez votre véhicule et décrivez le problème rencontré.</p>
+
+      <div class="form-grid">
+        <input type="text" id="d_nom" placeholder="Nom *">
+        <input type="email" id="d_email" placeholder="Adresse e-mail *">
+        <input type="tel" id="d_tel" placeholder="Téléphone">
+        <input type="text" id="d_marque" placeholder="Marque du véhicule">
+        <input type="text" id="d_modele" placeholder="Modèle">
+        <input type="number" id="d_annee" placeholder="Année">
+        <input type="number" id="d_km" placeholder="Kilométrage">
+        <textarea id="d_probleme" placeholder="Décrivez le problème… *"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="sendDevis()" class="btn btn-primary" type="button">
+          Envoyer sur WhatsApp
+        </button>
+        <button onclick="closeDevis()" class="btn btn-ghost" type="button">
+          Annuler
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- BAS -->
-  <div class="footer-bottom">
-    © 2026 Speed Garage PRO - Tous droits réservés
+  <div
+    id="reservationModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reservationTitle"
+  >
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="closeReservation()" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h2 id="reservationTitle">Prendre rendez-vous</h2>
+      <p>Choisissez votre prestation, la date et l’heure souhaitées.</p>
+
+      <div class="form-grid">
+        <input type="text" id="name" placeholder="Nom *">
+        <input type="email" id="email" placeholder="Adresse e-mail *">
+        <input type="date" id="date">
+        <input type="time" id="time">
+
+        <select id="service">
+          <option value="">Chargement des services…</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="sendReservation()" class="btn btn-primary" type="button">
+          Confirmer
+        </button>
+        <button onclick="closeReservation()" class="btn btn-ghost" type="button">
+          Annuler
+        </button>
+      </div>
+    </div>
   </div>
-
-</footer>
-
-<!-- WhatsApp Floating Button -->
-<a href="https://wa.me/224613816381" target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold;">WhatsApp</a>
-
-<!-- MODAL DEVIS -->
-<div id="devisModal" class="modal">
-  <div class="modal-box">
-    <h3>Demande de devis</h3>
-
-    <input type="text" id="d_nom" placeholder="Nom">
-    <input type="email" id="d_email" placeholder="Email">
-    <input type="tel" id="d_tel" placeholder="Téléphone">
-
-    <input type="text" id="d_marque" placeholder="Marque véhicule">
-    <input type="text" id="d_modele" placeholder="Modèle">
-    <input type="number" id="d_annee" placeholder="Année">
-    <input type="number" id="d_km" placeholder="Kilométrage">
-
-    <textarea id="d_probleme" placeholder="Décrivez le problème..."></textarea>
-
-    <button onclick="sendDevis()" class="btn btn-yellow">Envoyer</button>
-    <button onclick="closeDevis()" class="btn">Annuler</button>
-  </div>
-</div>
-
-<!-- MODAL RÉSERVATION -->
-<div id="reservationModal" class="modal">
-  <div class="modal-box">
-    <h3>Réserver un rendez-vous</h3>
-
-    <input type="text" id="name" placeholder="Nom">
-    <input type="email" id="email" placeholder="Email">
-    <input type="date" id="date">
-    <input type="time" id="time">
-
-    <select id="service">
-      <option value="">Choisir service</option>
-      <option>Pneumatiques
-</option>
-      <option>Révision éco</option>
-      <option>Contrôle technique</option>
-      <option>Courroie de distribution</option>
-      <option>Liquide de frein</option>
-      <option>Recharge Climatisation</option>
-      <option>Autre</option>
-    </select>
-
-    <button onclick="sendReservation()" class="btn btn-red">Confirmer</button>
-    <button onclick="closeReservation()" class="btn">Annuler</button>
-  </div>
-</div>
-
-<script src="static/java.js"></script>
 </body>
 </html>
